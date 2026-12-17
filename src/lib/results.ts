@@ -11,10 +11,8 @@
  *    • OUTCOMES  — illustrative placeholders. Replace with figures you can
  *                  evidence from a client dashboard, or delete the array and
  *                  the section removes itself.
- *    • CASE_STUDIES — deliberately EMPTY. The page renders this section only
- *                  when you add entries, so nothing invented ever ships. Fill
- *                  it in once you have a client who has agreed to be written
- *                  about, with numbers you can screenshot.
+ *    • Case studies live in ./case-studies.ts — every figure there ships
+ *                  with the dashboard screenshot it was read from.
  * ────────────────────────────────────────────────────────────────────────
  */
 
@@ -42,6 +40,23 @@ export const REVIEWS: { quote: string; source: string; name?: string }[] = [
   { quote: "Great service and professional team.", source: "Google review" },
   { quote: "Incredible experience working with them.", source: "Google review" },
 ];
+
+/**
+ * The one video testimonial, from the Star Growth Hub YouTube channel.
+ * `by` stays empty until we confirm who is speaking — set it to the client's
+ * name (and `caseStudy` to their slug) to attribute it and link the two.
+ */
+export const VIDEO_TESTIMONIAL: {
+  youtubeId: string;
+  title: string;
+  poster: string;
+  by?: string;
+  caseStudy?: string;
+} = {
+  youtubeId: "Do-VQqHrL2w",
+  title: "Every experience tells a story, and every story matters",
+  poster: "/images/testimonials/client-video.webp",
+};
 
 /**
  * TODO — REPLACE WITH YOUR REAL NUMBERS, OR EMPTY THE ARRAY.
@@ -81,35 +96,6 @@ export const OUTCOMES: {
     icon: IconSpeed,
   },
 ];
-
-export type CaseStudy = {
-  client: string;
-  industry: string;
-  area: string;
-  challenge: string;
-  work: string[];
-  metrics: { value: string; label: string }[];
-  quote?: { text: string; by: string };
-};
-
-/**
- * Empty on purpose. The /results page hides this section entirely until you
- * add a study — so the site can never ship a case study nobody lived through.
- *
- * To add one, you need: the client's written permission, a dashboard
- * screenshot behind each number, and a date range. Shape:
- *
- *   {
- *     client: "Sharma Interiors",
- *     industry: "Interior design",
- *     area: "JP Nagar",
- *     challenge: "Ranked page two for every search that mattered…",
- *     work: ["Rebuilt the site on…", "Restructured Google Ads around…"],
- *     metrics: [{ value: "3.4x", label: "enquiries per month" }],
- *     quote: { text: "…", by: "Priya Sharma, Founder" },
- *   }
- */
-export const CASE_STUDIES: CaseStudy[] = [];
 
 /** How we measure — this part is process, not a claim, so it is safe to state. */
 export const MEASUREMENT: { title: string; body: string; icon: Icon }[] = [

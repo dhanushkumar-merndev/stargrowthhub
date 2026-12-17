@@ -4,6 +4,7 @@ import { Reveal, Eyebrow } from "../Reveal";
 import { Counter } from "../Counter";
 import { IconArrowRight, IconGoogle, IconQuote, IconStar } from "../Icons";
 import { OUTCOMES, REVIEWS } from "@/lib/results";
+import { CASE_STUDIES } from "@/lib/case-studies";
 import { site } from "@/lib/site";
 
 export function Results() {
@@ -52,6 +53,27 @@ export function Results() {
               See the full picture
               <IconArrowRight className="h-4 w-4 transition-transform duration-300 group-hover:translate-x-1" />
             </Link>
+
+            {CASE_STUDIES.length > 0 && (
+              <div className="mt-9 border-t border-edge pt-6">
+                <p className="text-[0.72rem] font-semibold uppercase tracking-[0.18em] text-faint">
+                  Case studies
+                </p>
+                <ul className="mt-3 flex flex-wrap gap-2">
+                  {CASE_STUDIES.map((c) => (
+                    <li key={c.slug}>
+                      <Link
+                        href={`/results/${c.slug}/`}
+                        className="inline-flex items-center gap-1.5 rounded-full border border-edge bg-paper px-3.5 py-1.5 text-[0.78rem] font-medium text-ink transition-colors hover:border-brand/40 hover:text-brand"
+                      >
+                        {c.client}
+                        <span className="text-brand">{c.headline.value}</span>
+                      </Link>
+                    </li>
+                  ))}
+                </ul>
+              </div>
+            )}
           </Reveal>
 
           <div className="grid gap-4">

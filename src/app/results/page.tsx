@@ -10,14 +10,16 @@ import {
   IconArrowRight,
   IconAward,
   IconChart,
-  IconCheck,
   IconClock,
   IconGoogle,
   IconMessage,
   IconQuote,
   IconStar,
 } from "@/components/Icons";
-import { OUTCOMES, REVIEWS, CASE_STUDIES, MEASUREMENT } from "@/lib/results";
+import { CaseStudyCard } from "@/components/CaseStudyCard";
+import { VideoTestimonial } from "@/components/VideoTestimonial";
+import { OUTCOMES, REVIEWS, MEASUREMENT, VIDEO_TESTIMONIAL } from "@/lib/results";
+import { CASE_STUDIES } from "@/lib/case-studies";
 import { REPORTING } from "@/lib/process";
 import { breadcrumbSchema } from "@/lib/schema";
 import { site } from "@/lib/site";
@@ -25,11 +27,13 @@ import { site } from "@/lib/site";
 export const metadata: Metadata = {
   title: "Results & Reviews — 5.0 Rated Digital Marketing Agency in Bengaluru",
   description:
-    "What our work actually produces: a 5.0 Google rating, the numbers we report on every month, and how we measure a lead. No vanity metrics.",
+    "Case studies from real clients — real estate, clinics, farmland, retail and more — with the dashboard screenshots behind every number. Plus our 5.0 Google rating and how we measure a lead.",
   keywords: [
     "digital marketing agency reviews Bengaluru",
     "SEO results Bangalore",
     "marketing agency case studies Bengaluru",
+    "Meta ads lead generation case study",
+    "real estate lead generation Bengaluru",
     "cost per lead reporting India",
   ],
   alternates: { canonical: "/results/" },
@@ -65,6 +69,83 @@ export default function ResultsPage() {
           ]}
         />
       </PageHero>
+
+      {/* ---------- case studies ---------- */}
+      {CASE_STUDIES.length > 0 && (
+        <section id="case-studies" className="scroll-mt-24 border-t border-edge py-20 sm:py-28">
+          <div className="mx-auto max-w-7xl px-5 sm:px-8">
+            <SectionHead
+              eyebrow="Case studies"
+              title={
+                <>
+                  Real clients, real dashboards,{" "}
+                  <span className="text-gradient">real numbers</span>
+                </>
+              }
+              lead="Every figure below is read straight off the client's own Meta Ads, Google Ads or Instagram dashboard — and each case study shows the screenshot it came from."
+            />
+
+            <div className="mt-12 grid gap-5 sm:grid-cols-2 lg:grid-cols-3">
+              {CASE_STUDIES.map((c, i) => (
+                <Reveal key={c.slug} delay={(i % 3) * 70} className="h-full">
+                  <CaseStudyCard study={c} />
+                </Reveal>
+              ))}
+            </div>
+          </div>
+        </section>
+      )}
+
+      {/* ---------- video testimonial ---------- */}
+      <section className="border-t border-edge py-20 sm:py-28">
+        <div className="mx-auto grid max-w-5xl items-center gap-12 px-5 sm:px-8 md:grid-cols-[1.1fr_0.9fr] md:gap-16">
+          <div>
+            <SectionHead
+              eyebrow="In their words"
+              title={
+                <>
+                  Don&apos;t take our word for it —{" "}
+                  <span className="text-gradient">hear it from a client</span>
+                </>
+              }
+              lead="Numbers tell you what happened. A client sitting down on camera tells you what it was like to work with us."
+            />
+            <Reveal delay={100}>
+              {VIDEO_TESTIMONIAL.by && (
+                <p className="mt-6 text-[0.9rem] font-medium text-ink">— {VIDEO_TESTIMONIAL.by}</p>
+              )}
+              <div className="mt-7 flex flex-wrap gap-x-6 gap-y-3">
+                {VIDEO_TESTIMONIAL.caseStudy && (
+                  <Link
+                    href={`/results/${VIDEO_TESTIMONIAL.caseStudy}/`}
+                    className="group inline-flex items-center gap-2 text-[0.88rem] font-semibold text-brand"
+                  >
+                    Read their case study
+                    <IconArrowRight className="h-4 w-4 transition-transform duration-300 group-hover:translate-x-1" />
+                  </Link>
+                )}
+                <a
+                  href={`https://www.youtube.com/shorts/${VIDEO_TESTIMONIAL.youtubeId}`}
+                  target="_blank"
+                  rel="noopener noreferrer"
+                  className="group inline-flex items-center gap-2 text-[0.88rem] font-semibold text-muted transition-colors hover:text-brand"
+                >
+                  Watch on YouTube
+                  <IconArrowRight className="h-4 w-4 transition-transform duration-300 group-hover:translate-x-1" />
+                </a>
+              </div>
+            </Reveal>
+          </div>
+
+          <Reveal delay={120} className="mx-auto w-full max-w-[340px]">
+            <VideoTestimonial
+              id={VIDEO_TESTIMONIAL.youtubeId}
+              title={VIDEO_TESTIMONIAL.title}
+              poster={VIDEO_TESTIMONIAL.poster}
+            />
+          </Reveal>
+        </div>
+      </section>
 
       {/* ---------- rating + reviews ---------- */}
       <section className="border-y border-edge bg-paper-2 py-20 sm:py-28">
@@ -170,86 +251,6 @@ export default function ResultsPage() {
                     <p className="mt-4 text-[0.98rem] font-medium text-ink">{o.label}</p>
                     <p className="mt-1.5 text-[0.84rem] leading-relaxed text-faint">{o.note}</p>
                   </div>
-                </Reveal>
-              ))}
-            </div>
-          </div>
-        </section>
-      )}
-
-      {/* ---------- case studies: renders only once real ones are added ---------- */}
-      {CASE_STUDIES.length > 0 && (
-        <section className="border-t border-edge bg-paper-2 py-20 sm:py-28">
-          <div className="mx-auto max-w-7xl px-5 sm:px-8">
-            <SectionHead
-              eyebrow="Case studies"
-              title="The work, start to finish"
-              lead="Each of these is a real engagement, published with the client's permission."
-            />
-
-            <div className="mt-12 space-y-6">
-              {CASE_STUDIES.map((c, i) => (
-                <Reveal key={c.client} delay={i * 60}>
-                  <article className="panel card-hover rounded-3xl p-7 sm:p-9">
-                    <div className="grid gap-9 lg:grid-cols-[1fr_1fr] lg:gap-12">
-                      <div>
-                        <span className="inline-flex items-center gap-2 rounded-full bg-brand-tint px-3 py-1 text-[0.72rem] font-semibold text-brand">
-                          {c.industry} · {c.area}
-                        </span>
-                        <h3 className="mt-4 font-display text-[1.5rem] font-semibold tracking-tight">
-                          {c.client}
-                        </h3>
-                        <p className="mt-3 text-[0.93rem] leading-relaxed text-muted">
-                          {c.challenge}
-                        </p>
-
-                        <h4 className="mt-6 text-[0.72rem] font-semibold uppercase tracking-[0.18em] text-faint">
-                          What we did
-                        </h4>
-                        <ul className="mt-3 space-y-2">
-                          {c.work.map((w) => (
-                            <li
-                              key={w}
-                              className="flex items-start gap-2.5 text-[0.88rem] text-muted"
-                            >
-                              <IconCheck className="mt-0.5 h-4 w-4 shrink-0 text-brand" />
-                              {w}
-                            </li>
-                          ))}
-                        </ul>
-                      </div>
-
-                      <div>
-                        <dl className="grid gap-4 sm:grid-cols-2">
-                          {c.metrics.map((m) => (
-                            <div key={m.label} className="rounded-2xl bg-paper-2 p-5">
-                              <dt className="sr-only">{m.label}</dt>
-                              <dd>
-                                <span className="block font-display text-[2rem] font-semibold leading-none tracking-tight text-brand">
-                                  {m.value}
-                                </span>
-                                <span className="mt-2 block text-[0.82rem] leading-snug text-muted">
-                                  {m.label}
-                                </span>
-                              </dd>
-                            </div>
-                          ))}
-                        </dl>
-
-                        {c.quote && (
-                          <figure className="panel-tint mt-4 rounded-2xl p-6">
-                            <IconQuote className="h-5 w-5 text-brand/25" />
-                            <blockquote className="mt-3 text-[0.93rem] leading-relaxed text-ink">
-                              {c.quote.text}
-                            </blockquote>
-                            <figcaption className="mt-3 text-[0.78rem] text-faint">
-                              {c.quote.by}
-                            </figcaption>
-                          </figure>
-                        )}
-                      </div>
-                    </div>
-                  </article>
                 </Reveal>
               ))}
             </div>
