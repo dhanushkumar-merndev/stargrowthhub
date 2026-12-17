@@ -82,11 +82,7 @@ export default async function CaseStudyPage({ params }: { params: Promise<Params
         <header className="relative isolate overflow-hidden pb-14 pt-[calc(var(--nav-h)+3.5rem)] sm:pb-16 sm:pt-[calc(var(--nav-h)+4.5rem)]">
           <Backdrop />
 
-          <div
-            className={`mx-auto max-w-7xl px-5 sm:px-8 ${
-              c.cover ? "grid items-center gap-10 lg:grid-cols-[1.3fr_0.7fr] lg:gap-14" : ""
-            }`}
-          >
+          <div className="mx-auto max-w-7xl px-5 sm:px-8">
             <Reveal>
               <div className="mb-6">
                 <Avatar study={c} size="lg" />
@@ -134,27 +130,6 @@ export default async function CaseStudyPage({ params }: { params: Promise<Params
                 )}
               </ul>
             </Reveal>
-
-            {c.cover && (
-              <Reveal delay={120}>
-                <figure>
-                  <div className="relative aspect-[16/10] overflow-hidden rounded-3xl bg-paper-3 shadow-[0_30px_60px_-30px_rgba(20,20,28,0.45)] lg:aspect-[4/5]">
-                    <Image
-                      src={c.cover.src}
-                      alt={c.cover.alt}
-                      fill
-                      priority
-                      sizes="(max-width: 1024px) 100vw, 420px"
-                      className="object-cover"
-                      style={{ objectPosition: c.cover.position ?? "50% 50%" }}
-                    />
-                  </div>
-                  <figcaption className="mt-2.5 text-right text-[0.72rem] text-faint">
-                    Image: {c.cover.credit}
-                  </figcaption>
-                </figure>
-              </Reveal>
-            )}
           </div>
         </header>
 
@@ -357,7 +332,7 @@ export default async function CaseStudyPage({ params }: { params: Promise<Params
             about: { "@type": "Organization", name: c.client, ...(c.website ? { url: c.website.href } : {}) },
             author: { "@type": "Organization", name: site.name, url: site.url },
             publisher: { "@type": "Organization", name: site.name, url: site.url },
-            image: [...(c.cover ? [c.cover.src] : []), ...c.proof.map((p) => p.src)].map((src) => `${site.url}${src}`),
+            image: c.proof.map((p) => `${site.url}${p.src}`),
             inLanguage: "en-IN",
           },
           breadcrumbSchema([

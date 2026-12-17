@@ -5,8 +5,8 @@ import { IconArrowRight, IconPin } from "./Icons";
 import type { CaseStudy } from "@/lib/case-studies";
 
 /**
- * Grid card for one case study, laid out like a social profile: cover photo
- * (or accent gradient) on top, the client's logo as an avatar straddling its
+ * Grid card for one case study, laid out like a social profile: the client's
+ * accent gradient on top, the client's logo as an avatar straddling its
  * edge, then name and the headline result.
  *
  * The whole card is the link (via the stretched ::before on the title), so
@@ -22,30 +22,11 @@ export function CaseStudyCard({ study }: { study: CaseStudy }) {
           background: `linear-gradient(118deg, ${study.accent[0]} 0%, ${study.accent[0]} 30%, ${study.accent[1]} 100%)`,
         }}
       >
-        {study.cover ? (
-          <>
-            <Image
-              src={study.cover.src}
-              alt=""
-              fill
-              sizes="(max-width: 640px) 100vw, (max-width: 1024px) 50vw, 400px"
-              className="object-cover transition-transform duration-700 group-hover:scale-105"
-              style={{ objectPosition: study.cover.position ?? "50% 50%" }}
-            />
-            <div
-              aria-hidden="true"
-              className="absolute inset-0 bg-gradient-to-t from-black/35 to-transparent"
-            />
-          </>
-        ) : (
-          <>
-            <div aria-hidden="true" className="bg-hatch absolute inset-0 opacity-60" />
-            <div
-              aria-hidden="true"
-              className="absolute -right-10 -top-14 h-36 w-36 rounded-full bg-white/20 blur-2xl transition-transform duration-700 group-hover:scale-125"
-            />
-          </>
-        )}
+        <div aria-hidden="true" className="bg-hatch absolute inset-0 opacity-60" />
+        <div
+          aria-hidden="true"
+          className="absolute -right-10 -top-14 h-36 w-36 rounded-full bg-white/20 blur-2xl transition-transform duration-700 group-hover:scale-125"
+        />
 
         <div className="absolute right-4 top-4 flex flex-wrap justify-end gap-1.5">
           {study.platforms.map((p) => (
