@@ -6,7 +6,7 @@ import { notFound } from "next/navigation";
 import { Backdrop } from "@/components/Backdrop";
 import { Breadcrumbs } from "@/components/PageHero";
 import { Reveal, Eyebrow } from "@/components/Reveal";
-import { CaseStudyCard } from "@/components/CaseStudyCard";
+import { Avatar, CaseStudyCard } from "@/components/CaseStudyCard";
 import { CtaBand } from "@/components/sections/CtaBand";
 import { JsonLd } from "@/components/JsonLd";
 import {
@@ -88,21 +88,9 @@ export default async function CaseStudyPage({ params }: { params: Promise<Params
             }`}
           >
             <Reveal>
-              {c.badge && (
-                <span
-                  className={`mb-6 block h-16 w-16 overflow-hidden border border-edge bg-white shadow-sm ${
-                    c.badge.round ? "rounded-full" : "rounded-2xl p-1"
-                  }`}
-                >
-                  <Image
-                    src={c.badge.src}
-                    alt={c.badge.alt}
-                    width={150}
-                    height={150}
-                    className={`h-full w-full ${c.badge.round ? "object-cover" : "object-contain"}`}
-                  />
-                </span>
-              )}
+              <div className="mb-6">
+                <Avatar study={c} size="lg" />
+              </div>
               <Breadcrumbs
                 crumbs={[{ label: "Results", href: "/results/#case-studies" }, { label: c.client }]}
               />

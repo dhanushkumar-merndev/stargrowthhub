@@ -53,7 +53,7 @@ export type CaseStudy = {
   accent: [string, string];
   /** A real photo from the client's own website — card band and page banner. */
   cover?: { src: string; alt: string; width: number; height: number; position?: string; credit: string };
-  /** Used instead of a cover when all we have is a logo or profile picture. */
+  /** The client's logo (or profile picture) — shown like a profile avatar. */
   badge?: { src: string; alt: string; round?: boolean };
   about: string;
   challenge: string;
@@ -83,6 +83,7 @@ export const CASE_STUDIES: CaseStudy[] = [
     headline: { value: "−65%", label: "cost per lead, October to November" },
     accent: ["#1f5135", "#5d9d63"],
     cover: { src: `${IMG}/star-managed-farmlands/cover.webp`, alt: "Mist over the coffee-covered hills of Coorg", width: 1600, height: 900, position: "50% 60%", credit: "starmanagedfarmlands.com" },
+    badge: { src: `${IMG}/star-managed-farmlands/badge.webp`, alt: "Star Managed Farmlands logo" },
     about:
       "Star Managed Farmlands sells managed plots inside working coffee estates near Madikeri, Coorg — land a city buyer can own while the estate team farms it.",
     challenge:
@@ -139,6 +140,7 @@ export const CASE_STUDIES: CaseStudy[] = [
     headline: { value: "89", label: "patient enquiries in 16 days" },
     accent: ["#7a2f4d", "#d98aa6"],
     cover: { src: `${IMG}/pearl-aesthetic/cover.webp`, alt: "Dr. Praveen Chandra K, plastic and cosmetic surgeon at Pearl Aesthetic & Wellness", width: 788, height: 1400, position: "50% 18%", credit: "pearlaesthetic.in" },
+    badge: { src: `${IMG}/pearl-aesthetic/badge.webp`, alt: "Pearl Aesthetic & Wellness logo", round: true },
     about:
       "Pearl Aesthetic & Wellness is a plastic and cosmetic surgery clinic on 80 Feet Road, Koramangala, led by Dr. Praveen Chandra K, offering surgical, laser and non-surgical aesthetic treatments.",
     challenge:
@@ -198,6 +200,7 @@ export const CASE_STUDIES: CaseStudy[] = [
     headline: { value: "677", label: "booking enquiries in 30 days" },
     accent: ["#8a3b12", "#e8a04b"],
     cover: { src: `${IMG}/khanabanao/cover.webp`, alt: "A Khanabanao chef in a home kitchen", width: 1080, height: 1080, position: "50% 22%", credit: "khanabanao.com" },
+    badge: { src: `${IMG}/khanabanao/badge.webp`, alt: "Khanabanao logo" },
     about:
       "Khanabanao is a home-chef booking platform with verified chefs in 15+ cities — for house parties, weddings, one-time cooking and corporate events.",
     challenge:
@@ -326,6 +329,7 @@ export const CASE_STUDIES: CaseStudy[] = [
     headline: { value: "₹32.91", label: "cost per lead" },
     accent: ["#3b2b6b", "#9a7fe0"],
     cover: { src: `${IMG}/aura/cover.webp`, alt: "Close-up portrait from the Aura skin-analysis app", width: 1280, height: 1600, position: "50% 30%", credit: "feelaura.ai" },
+    badge: { src: `${IMG}/aura/badge.webp`, alt: "Aura app icon" },
     about:
       "Aura is a skin and hair analysis app built for India: a twenty-second scan at home returns seventeen markers, with a routine and product suggestions from Indian retailers.",
     challenge:
@@ -373,6 +377,7 @@ export const CASE_STUDIES: CaseStudy[] = [
     headline: { value: "103", label: "B2B form leads" },
     accent: ["#245a2b", "#7cc26b"],
     cover: { src: `${IMG}/star-gardens/cover.webp`, alt: "Dense tropical foliage from a Star Gardens landscape", width: 1000, height: 562, credit: "stargardens.in" },
+    badge: { src: `${IMG}/star-gardens/badge.webp`, alt: "Star Gardens logo", round: true },
     about:
       "Star Gardens is a Bengaluru landscape architecture studio, in business since 2009, that designs and maintains green spaces for corporate campuses, villas and hospitality projects, backed by its own nurseries.",
     challenge:
@@ -439,6 +444,7 @@ export const CASE_STUDIES: CaseStudy[] = [
     headline: { value: "83", label: "home-buyer leads" },
     accent: ["#2d2a26", "#b08d57"],
     cover: { src: `${IMG}/jayan-homes/cover.webp`, alt: "Architectural render of Jayan One, Jayan Homes' boutique residential project", width: 1600, height: 947, position: "50% 45%", credit: "jayanhomes.in" },
+    badge: { src: `${IMG}/jayan-homes/badge.webp`, alt: "Jayan Homes logo" },
     about:
       "Jayan Homes is a North Bengaluru developer. Its flagship, Jayan One, is a boutique community of just 70 premium homes near Devanahalli, priced from ₹1.9 crore.",
     challenge:
@@ -490,6 +496,7 @@ export const CASE_STUDIES: CaseStudy[] = [
     headline: { value: "13%", label: "of ad clicks converted" },
     accent: ["#7a1f3d", "#e0708f"],
     cover: { src: `${IMG}/desire-7/cover.webp`, alt: "A model in a festive lehenga from the Desire 7 collection", width: 1600, height: 667, position: "68% 30%", credit: "desire7clothing.com" },
+    badge: { src: `${IMG}/desire-7/badge.webp`, alt: "Desire 7 logo" },
     about:
       "Desire 7 is a women-led boutique with stores in South Bengaluru, including Devarachikkanahalli, selling kurtis, kurta sets, Anarkalis, festive wear, plus-size and kids' wear.",
     challenge:
